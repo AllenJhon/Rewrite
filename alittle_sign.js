@@ -1,6 +1,6 @@
 // 一点点奶茶签到（Surge 版，由 ZenMoFiShi QX 版 alittle_sign.js v1.0.0 转换）
-// 用法：安装配套模块后，打开微信「1点点 alittleTea+」小程序进我的/签到页一次捕获 CK；
-// 每天 08:38 自动签到、补签（仅消耗已有次数）、订阅保持积分与分享积分任务。
+// 用法：模块「编辑参数」把 capture 改为 true，打开微信「1点点 alittleTea+」小程序进我的/签到页一次捕获 CK，收到通知后改回 false；
+// 每天 08:38 自动签到、补签（仅消耗已有次数）、订阅保持积分与分享积分任务（签到时间可在模块参数 cron_time 修改）。
 // Surge 兼容层：$prefs/$notify/$task.fetch -> Surge API
 var $prefs = {
   valueForKey: function (k) { return $persistentStore.read(k); },
@@ -655,7 +655,9 @@ function alMain() {
 (function () {
   try {
     var isCap = typeof $request !== "undefined" && $request && $request.headers;
-    if (isCap) alCapture();
+    var capOff = typeof $argument === "string" && /(?:capture|CaptureCK|获取CK)\s*=\s*(?:false|0|off)/i.test($argument);
+    if (isCap && capOff) $done({});
+    else if (isCap) alCapture();
     else alMain();
   } catch (e) {
     if (typeof $response !== "undefined" || (typeof $request !== "undefined" && $request)) {

@@ -1,11 +1,13 @@
 #!name=一点点奶茶签到
-#!desc=一点点奶茶（alittleTea+）小程序每日签到、自动补签（仅消耗已有次数）、订阅保持积分与分享积分任务。安装后打开小程序我的/签到页一次捕获 CK，每天 08:38 自动运行。原作者 ZenMoFiShi，QX 版转 Surge。
+#!desc=一点点奶茶（alittleTea+）小程序每日签到、自动补签（仅消耗已有次数）、订阅保持积分与分享积分任务。先在「编辑参数」把 capture 改为 true，打开小程序我的/签到页一次捕获 CK，收到通知后改回 false。原作者 ZenMoFiShi，QX 版转 Surge。
 #!author=ZenMoFiShi（Surge 转换）
 #!category=签到
+#!arguments=cron_time:"38 8 * * *", capture:false
+#!arguments-desc=【cron_time】签到时间\n按「分 时 日 月 周」填写五段，用空格分隔。无需引号，勿加逗号。\n38 8 * * *　每天 08:38（默认）\n30 9 * * *　每天 09:30\n0 20 * * *　每天 20:00\n\n【capture】获取 CK\nfalse　关闭（默认）。不读取请求，不更新登录信息，定时签到继续运行。\ntrue　开启。打开微信「1点点 alittleTea+」小程序进我的/签到页，收到「CK 已获取」通知后改回 false。\n\nCK 失效、签到提示未获取到 CK 时，把 capture 改为 true 再打开一次小程序，抓到后改回 false。登录信息只保存在本机。
 
 [Script]
-一点点奶茶获取CK = type=http-request, pattern=^https://crmapi\.alittle-group\.cn/, requires-body=true, max-size=131072, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js, timeout=10
-一点点奶茶签到 = type=cron, cronexp="38 8 * * *", wake-system=1, timeout=60, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js
+一点点奶茶获取CK = type=http-request, pattern=^https://crmapi\.alittle-group\.cn/, requires-body=true, max-size=131072, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js, timeout=10, argument=capture={{{capture}}}
+一点点奶茶签到 = type=cron, cronexp="{{{cron_time}}}", wake-system=1, timeout=60, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js
 
 [MITM]
 hostname = %APPEND% crmapi.alittle-group.cn
