@@ -1,0 +1,11 @@
+#!name=一点点奶茶签到
+#!desc=一点点奶茶（alittleTea+）小程序每日签到、自动补签（仅消耗已有次数）、订阅保持积分与分享积分任务。安装后打开小程序我的/签到页一次捕获 CK，每天 08:38 自动运行。原作者 ZenMoFiShi，QX 版转 Surge。
+#!author=ZenMoFiShi（Surge 转换）
+#!category=签到
+
+[Script]
+一点点奶茶获取CK = type=http-request, pattern=^https://crmapi\.alittle-group\.cn/, requires-body=true, max-size=131072, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js, timeout=10
+一点点奶茶签到 = type=cron, cronexp="38 8 * * *", wake-system=1, timeout=60, script-path=https://raw.githubusercontent.com/AllenJhon/Rewrite/main/alittle_sign.js
+
+[MITM]
+hostname = %APPEND% crmapi.alittle-group.cn
